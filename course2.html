@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore ChaseMaster</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-badge: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .course-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.25);
+    }
+
+    .card-img-container {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .card-img-container img {
+      transform: scale(1.08);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      color: #38bdf8;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .price-badge.highlight {
+      background: var(--accent-badge);
+      color: #fff;
+      border: none;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .card-description {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .enroll-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .enroll-btn:hover {
+      background-color: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Explore Our Courses</h1>
+    <p>Master 11th & 12th subjects or get instant doubt resolution</p>
+  </header>
+
+  <main class="courses-grid">
+    
+    <!-- 1. Doubt Class -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRTpVF4f3mgJuPDY2kEflZPugsZnFEdOLzccw9vjHjbAhaBE41T-vpJkbRW2ChcIJn07NeIJezWjiiguA0" alt="1-on-1 Doubt Session">
+        <span class="price-badge highlight">₹5 / Doubt</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Instant Doubt Clearing Class</h2>
+        <p class="card-description">Get 1-on-1 step-by-step solutions to your specific questions from top tutors in real-time.</p>
+        <a href="course.html"><button class="enroll-btn">Ask a Doubt</button></a>
+      </div>
+    </div>
+    <!-- 2. Class 1st to 10th Course (NEWLY ADDED) -->
+      <div class="course-card">
+        <div class="card-img-container">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQIm7Xt4tyIDTdrKfNLRLJlc1gm1PA5y936eyAA1tgIVxXG3XZ-nvHzPQ9pk2PwKtRerkPyVaRLq56it6I" alt="Class 1 to 10 Foundation Course">
+          <span class="price-badge green">All Subjects</span>
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Class 1st - 10th Foundation Batch</h3>
+          <p class="card-description">Comprehensive all-subject learning, concept building, homework assistance, and exam preparation for junior & middle school students.</p>
+         <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+        </div>
+      </div>
+
+    <!-- 2. 11th Physics -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQX6ZLEk4VGv1qBSx2UIo6XmdVcBL5ylT2Zgbuaetj8pD5He54RqvHGgqVZ97AfDWQkXKT3JXbR9dTapRI" alt="Class 11 Physics">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 11th Physics</h2>
+        <p class="card-description">Master Kinematics, Laws of Motion, Thermodynamics, and Oscillations with intuitive concepts.</p>
+       <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+    <!-- 3. 12th Physics -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcQX6ZLEk4VGv1qBSx2UIo6XmdVcBL5ylT2Zgbuaetj8pD5He54RqvHGgqVZ97AfDWQkXKT3JXbR9dTapRI" alt="Class 12 Physics">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 12th Physics</h2>
+        <p class="card-description">Deep dive into Electrostatics, Magnetism, Optics, and Modern Physics for boards and entrance exams.</p>
+       <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+    <!-- 4. 11th Chemistry -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSbs8a_GvOnwQvbcjPQDTIlakHZ6QpkyoNqZagZalx_OxhzU_FXvyd79CYbsl6kCaaduo05ScWXFxQ3I0U" alt="Class 11 Chemistry">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 11th Chemistry</h2>
+        <p class="card-description">Build strong foundations in Atomic Structure, Chemical Bonding, and Basic Organic Chemistry.</p>
+       <a href="course.html"> <button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+    <!-- 5. 12th Chemistry -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSbs8a_GvOnwQvbcjPQDTIlakHZ6QpkyoNqZagZalx_OxhzU_FXvyd79CYbsl6kCaaduo05ScWXFxQ3I0U" alt="Class 12 Chemistry">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 12th Chemistry</h2>
+        <p class="card-description">Comprehensive coverage of Electrochemistry, Coordination Compounds, and Advanced Organic Mechanisms.</p>
+        <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+    <!-- 6. 11th Maths -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://w0.peakpx.com/wallpaper/870/749/HD-wallpaper-math-blackboard-texture-background-with-geometric-shapes-math-background-math-texture-geometric-lines-shapes-texture-mathematics-background.jpg" alt="Class 11 Maths">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 11th Maths</h2>
+        <p class="card-description">Master Sets, Functions, Trigonometry, Permutations, and Introductory Calculus with practical problem solving.</p>
+        <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+    <!-- 7. 12th Maths -->
+    <div class="course-card">
+      <div class="card-img-container">
+        <img src="https://w0.peakpx.com/wallpaper/870/749/HD-wallpaper-math-blackboard-texture-background-with-geometric-shapes-math-background-math-texture-geometric-lines-shapes-texture-mathematics-background.jpg" alt="Class 12 Maths">
+        <span class="price-badge">Full Course</span>
+      </div>
+      <div class="card-content">
+        <h2 class="card-title">Class 12th Maths</h2>
+        <p class="card-description">Advanced Calculus, Vectors, 3D Geometry, and Probability designed for top academic scoring.</p>
+        <a href="course.html"><button class="enroll-btn">Enroll Now</button></a>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>

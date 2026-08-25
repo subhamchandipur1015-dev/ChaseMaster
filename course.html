@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration - ChaseMaster</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --input-bg: rgba(30, 41, 59, 0.7);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      /* Attractive study background with dark gradient overlay */
+      background: linear-gradient(
+          rgba(15, 23, 42, 0.88), 
+          rgba(15, 23, 42, 0.95)
+        ), 
+        url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTU21XMFOjohqOLndEmsg4WAWabAx3FfadUQ8OZuDyW9LCctsLD9eCTQj04Aiwt1dvRLvzFB8OFA6DkXiA');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    /* Form Container with Glassmorphism Effect */
+    .form-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #818cf8, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Grid Layout */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #64748b;
+    }
+
+    select option {
+      background-color: #0f172a;
+      color: var(--text-main);
+    }
+
+    /* Glow Effect on Input Focus */
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+      background-color: rgba(30, 41, 59, 0.9);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* Submit Button Styling */
+    .submit-btn {
+      grid-column: span 2;
+      margin-top: 1rem;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 650px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width, .submit-btn {
+        grid-column: span 1;
+      }
+      .form-container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="form-header">
+      <h2>Student Registration Form</h2>
+      <p class="subtitle">Please fill out all the fields below carefully to join ChaseMaster.</p>
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+      
+      <input type="hidden" name="access_key" value="3156be60-38ca-409e-9fd2-1dcb90212847">
+      <input type="hidden" name="redirect" value="course2.html">
+      <input type="hidden" name="subject" value="New Student Registration Submitted">
+
+      <div class="form-grid">
+        
+        <div class="form-group">
+          <label for="fullname">Student Full Name *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="Subject">Which Subject do you want to study *</label>
+          <input type="text" id="Subject" name="Subject" placeholder="e.g. Physics" required>
+        </div>
+
+        <div class="form-group">
+          <label for="doubt">Ask your Doubt *</label>
+          <input type="text" id="doubt" name="Doubt" placeholder="e.g. Any specific topic/question" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fathername">Father's Name *</label>
+          <input type="text" id="fathername" name="fathername" placeholder="e.g. Robert Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="class">Class / Grade *</label>
+          <select id="class" name="class" required>
+            <option value="" disabled selected>Select Class</option>
+            <option value="Class 1">Class 1</option>
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. +91 98765 43210" pattern="[0-9+\s-]{10,15}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="school">School Name *</label>
+          <input type="text" id="school" name="school" placeholder="e.g. St. Xavier's High School" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="address">Full Address *</label>
+          <textarea id="address" name="address" rows="3" placeholder="Enter street name, city, state, zip code..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Registration</button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+</html>

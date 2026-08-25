@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChaseMaster - Master Your Goals, Chase Success</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(
+          rgba(15, 23, 42, 0.88), 
+          rgba(15, 23, 42, 0.95)
+        ), 
+        url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTU21XMFOjohqOLndEmsg4WAWabAx3FfadUQ8OZuDyW9LCctsLD9eCTQj04Aiwt1dvRLvzFB8OFA6DkXiA');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header Styling */
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Logo Image Container */
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      border-radius: 12px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.08) rotate(4deg);
+    }
+
+    .company-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(90deg, #818cf8, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote {
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      max-width: 750px;
+      line-height: 1.6;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .cta-btn {
+      padding: 1.1rem 2.8rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 25px rgba(99, 102, 241, 0.5);
+      transition: all 0.3s ease;
+      margin-bottom: 3rem;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 35px rgba(99, 102, 241, 0.7);
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+    }
+
+    /* Motivational Image Banner */
+    .motivation-banner {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 2.5rem;
+    }
+
+    .motivation-banner img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .motivation-banner:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Influence Box */
+    .influence-card {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      max-width: 800px;
+    }
+
+    .influence-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .influence-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .developer-info {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .developer-info h3 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .developer-info p {
+      color: var(--text-main);
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    .developer-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .developer-info a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+      }
+      .logo-container {
+        justify-content: center;
+      }
+      .company-name {
+        font-size: 1.6rem;
+      }
+      .quote {
+        font-size: 1.1rem;
+      }
+      .motivation-banner img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="logo-container">
+      <!-- Target & Graduation Cap Educational Logo Image -->
+      <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTi-R87ulfrK4RaYDBi9NVcDXOIZN3-HjMRnYQ2vcwjqD9H9ABhGWGUbDLyrTA5SPC-PpVnQPJIXQ8GTes" alt="ChaseMaster Logo" class="logo-img">
+    </div>
+    
+    <h1 class="company-name">ChaseMaster</h1>
+    
+    <div><!-- Spacer for grid alignment --></div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="hero">
+    
+    <!-- Motivational Quote -->
+    <p class="quote">
+      "The expert in anything was once a beginner. Push yourself, because no one else is going to do it for you."
+    </p>
+
+    <!-- Call to Action Button -->
+   <a href="course2.html"> <button class="cta-btn">Let's Crack It</button></a>
+
+    <!-- Motivational Image Card (Laptop & Books Study Setup) -->
+    <div class="motivation-banner">
+      <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTdrkW95nXzJ0RK5oEXHPCckyJOmkNOUuBXheCNuCODJxkn6UVpCdta4cJAausvpmqD_84ZRJu-xxzEtVc" alt="Student studying with books and laptop at desk">
+    </div>
+
+    <!-- Influential Join Message -->
+    <section class="influence-card">
+      <h2>Chase Excellence, Master Your Future</h2>
+      <p>
+        At <strong>ChaseMaster</strong>, we believe every ambition is achievable with the right strategy and guidance. Unlock your true potential with structured courses, top-tier mentorship, and interactive problem-solving modules tailored for your academic success. Take the step today toward mastering your subjects and securing top ranks.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Footer with Developer Details -->
+  <footer>
+    <div class="developer-info">
+      <h3>About the Developer</h3>
+      <p><strong>Name:</strong> The Subham</p>
+      <p><strong>Phone:</strong> +91 98357 02994</p>
+      <p><strong>Email:</strong> <a href="mailto:developer@example.com">subhamchandipur1015@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
